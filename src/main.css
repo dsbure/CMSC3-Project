@@ -35,19 +35,20 @@ html {
         border-top: none;
         border-right: var(--border);
         padding-inline: 0.5em;
-        padding-block: 1em;
-        gap: 2em;
+        padding-block: 0.5em;
+        gap: 1em;
 
         ion-tab-button {
             flex-grow: 0;
-            min-height: 57px;
             aspect-ratio: 1;
             &::part(native) {
               overflow: visible;
             }
         }
         #tab-button-spacer {
+            min-height: 0;
             flex-grow: 1;
+            width: 0;
         }
     }
 }
