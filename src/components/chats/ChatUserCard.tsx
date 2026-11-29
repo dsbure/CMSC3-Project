@@ -1,6 +1,7 @@
 import { IonAvatar, IonCard, IonCardHeader, IonCardSubtitle, IonCardTitle, IonRippleEffect } from '@ionic/react';
-
 import './ChatUserCard.css';
+import ellipsize from 'ellipsize';
+
 import { toShortTimeString } from '../../util';
 
 type ChatUserCardProps = {
@@ -13,8 +14,7 @@ type ChatUserCardProps = {
 
 const ChatUserCard: React.FC<ChatUserCardProps>
   = ({ chatName, lastChat, sent, isActive, onClick }: ChatUserCardProps) => {
-  const truncLength: number = 12;
-  const lcTruncated: string = lastChat.substring(0, truncLength) + (lastChat.length > truncLength ? '...' : '');
+    const lcTruncated: string = ellipsize(lastChat, 15);
   return (
     <IonCard className={"chat-card ion-activatable" + (isActive ? " active" : "")} onClick={() => onClick(chatName)}>
       <IonRippleEffect></IonRippleEffect>

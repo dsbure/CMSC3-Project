@@ -1,3 +1,4 @@
+import type { IAnnounce } from './interfaces/IAnnounce';
 import type { ICalItem } from './interfaces/ICalItem';
 import type { IChatData } from './interfaces/IChat';
 import type { ICourseData } from './interfaces/ICourseData';
@@ -592,7 +593,47 @@ export const COURSES: ICourseData[] = [
     ],
   },
 ];
-
+export const ANNOUNCEMENTS: IAnnounce[] = [
+  {
+    from: 'NPU - Southern Mindanao',
+    text: "I can't lie, it feels nice that you're calling \n \
+      You sound sad and alone, and you're stalling \n \
+      And for once, I don't care about what you want \n \
+      As long as we keep talking(As long as we're talking) \n \
+      I mean, you gotta admit the history's kind of unmatched \n \
+      Asian Calvinism, we made it out of that Well, whether we're free of will or predestined \n \
+      Clearly, I've not learned my lesson even now \n \
+      Hope He doesn't strike me down(Strike me down)",
+    date: new Date(2026, 7, 7, 8, 7),
+  },
+  {
+    from: 'NPU-SM Registrar',
+    text: "REGISTRATION REMINDER\n \
+      On the sepcified date, kindly sumbit/comply with the given requirements\n \
+      \n \
+      NATIONAL PHILIPPINE UNIVERSITY UNDERGRADUATE PROGRAM (except for students under the College of Nursing)\n \
+      1st Years: Forms 1 through 137, Certificate of Good and Bad Morals, True Copy of SHS Grades, False Original of JHS Grades, 2 Valid IDs (movie ticket), College of Engineering na uyab\n \
+      2nd, 3rd, 4th, 5th, and 6th Years: Wala na kay goods namo yehey :)\n \
+      7th Year: Usad na, Carson\n \
+      \n \
+      NATIONAL PHILIPPINE UNIVERSITY SCHOOL OF MEDICINE AND COLLEGE OF NURSING\n \
+      All Students: Hilot, Notarized Affidavit of Pramis Dili Jud ko mo post sa Freedom Wall, Certified True Copy of Blood Sacrifice\n \
+      \n \
+      NATIONAL PHILIPPINE UNIVERSITY GRADUATE PROGRAM\n \
+      All Students: Please pass your theses on my desk within this hour, you're welcome.\n \
+      \n \
+      NPU-SM INTEGRATED SENIOR HIGH AND JUNIOR PROGRAM\n \
+      Junior High: Affidavit of Memory Loss\n \
+      Grade 11: Certified Bonafide Affidavit of Declaration of War Against Grade 12\n \
+      Grade 12: 1 Student Sacrifice to BS Computer Science (please free me from this hell), Certifide Bonafied Copy of Declaration of War Against Grade 11, Isang Section Hilig sa Scatter, Isang STEM section na mala-HUMSS, Isang section na over na sa study first gagi kasabot na ko\n \
+      \n \
+      Fleas comply with the requirements on or before the specified date: ang araw na macrushback ko </3",
+    date: _generateRandomDate(),
+    media: [
+      'https://t2.genius.com/unsafe/1024x1024/https%3A%2F%2Fimages.genius.com%2F9a860641d4841b34b0ada211d649f66b.1000x1000x1.png',
+    ],
+  },
+];
 export function _getRandomName(): string {
   const _NAMES: string[] = [
     'Edgar Jay M. Navales',

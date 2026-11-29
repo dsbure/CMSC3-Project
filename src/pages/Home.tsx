@@ -14,19 +14,22 @@ import {
 } from '@ionic/react';
 import './Home.css';
 import '../theme/page.css';
-import { add, arrowForward, chatboxEllipsesOutline, heartOutline, shareSocial } from 'ionicons/icons';
+import { add, arrowForward, chatboxEllipsesOutline, heart, heartOutline, shareSocial } from 'ionicons/icons';
 import { useEffect, useRef, useState } from 'react';
 
 import AppBar from '../components/AppBar';
+import ShowMore from '../components/ShowMore';
 import CalItemCard from '../components/calendar/CalItemCard';
 import ChatUserCard from '../components/chats/ChatUserCard';
+import AnnouncementsModal from '../components/home/AnnouncementsModal';
 import CreatePostModal from '../components/home/CreatePostModal';
 import { MediaItem } from '../components/home/MediaItem';
-import { _onAddPost, CALITEMS, CHATS, POSTS, UNI_NAME } from '../constants';
+import { _onAddPost, ANNOUNCEMENTS, CALITEMS, CHATS, POSTS, UNI_NAME } from '../constants';
 import type { IPost } from '../interfaces/IPost';
 import { getLastChat, toShortTimeString } from '../util';
 
 type PostCardProps = {
+  i: number;
   sender: string;
   postContent: string;
   postMedia?: string[];
@@ -37,6 +40,7 @@ type PostCardProps = {
 };
 
 const PostCard: React.FC<PostCardProps> = ({
+  i,
   sender,
   postContent,
   postMedia,
@@ -44,12 +48,12 @@ const PostCard: React.FC<PostCardProps> = ({
   likes,
   comments,
 }: PostCardProps) => {
+  // backend where
+  const [liked, setLiked] = useState<boolean>(false);
   return (
     <div className="postcard">
       <div className="post-content">
-        {postContent.split('\n').map((q, i) => {
-          return <p key={i}>{q}</p>;
-        })}
+        <ShowMore text={postContent} />
       </div>
       {postMedia ? (
         <div className="media-preview">
@@ -74,15 +78,25 @@ const PostCard: React.FC<PostCardProps> = ({
           </div>
         </div>
         <div className="post-actions">
-          <IonButton size="small" fill="outline" className="post-likes">
-            <IonIcon icon={heartOutline} slot="start" />
-            {likes}
+          <IonButton
+            fill="clear"
+            className={'post-action post-likes' + (liked ? ' liked' : '')}
+            onClick={() => setLiked((liked) => !liked)}
+          >
+            <IonIcon icon={liked ? heart : heartOutline} slot="start" />
+            {likes + (liked ? 1 : 0)}
           </IonButton>
-          <IonButton size="small" fill="outline" className="post-comment">
+          <IonButton fill="clear" className="post-action post-comment">
             <IonIcon icon={chatboxEllipsesOutline} slot="start" />
             {comments}
           </IonButton>
-          <IonButton size="small" fill="outline" className="post-share">
+          <IonButton
+            fill="clear"
+            className="post-action post-share"
+            onClick={() => {
+              navigator.share({ url: '#' + i});
+            }}
+          >
             <IonIcon icon={shareSocial} slot="start" />
             Share
           </IonButton>
@@ -96,9 +110,11 @@ const Home: React.FC = () => {
   const router = useIonRouter();
   const [posts, setPosts] = useState<IPost[]>(POSTS);
   const [_force, setForce] = useState(0);
-  const modal = useRef<HTMLIonModalElement>(null);
+  const postModal = useRef<HTMLIonModalElement>(null);
+  const announcementsModal = useRef<HTMLIonModalElement>(null);
   const input = useRef<HTMLIonTextareaElement>(null);
   const media = useRef<HTMLInputElement>(null);
+  const latestAnnouncement = ANNOUNCEMENTS.sort((a, b) => b.date.getTime() - a.date.getTime())[0];
 
   const _forceRender = () => setForce((_forceRender) => _forceRender + 1);
 
@@ -120,17 +136,11 @@ const Home: React.FC = () => {
               <IonCardHeader>
                 <IonCardTitle>Latest Announcements</IonCardTitle>
                 <IonCardSubtitle>
-                  {'From ' + UNI_NAME + ' | ' + toShortTimeString(new Date(2026, 7, 7))}
+                  {'From ' + latestAnnouncement.from + ' | ' + toShortTimeString(latestAnnouncement.date)}
                 </IonCardSubtitle>
               </IonCardHeader>
               <IonCardContent id="latest-announcements">
-                <p>
-                  I can't lie, it feels nice that you're calling You sound sad and alone, and you're stalling And for
-                  once, I don't care about what you want As long as we keep talking (As long as we're talking) I mean,
-                  you gotta admit the history's kind of unmatched Asian Calvinism, we made it out of that Well, whether
-                  we're free of will or predestined Clearly, I've not learned my lesson even now Hope He doesn't strike
-                  me down (Strike me down)
-                </p>
+                <ShowMore text={latestAnnouncement.text} />
                 <IonButton id="view-announcements">
                   <IonIcon slot="end" icon={arrowForward} />
                   View Announcements
@@ -151,6 +161,7 @@ const Home: React.FC = () => {
                   .map((q, i) => {
                     return (
                       <PostCard
+                        i={i}
                         key={i}
                         sender={q.sender}
                         postContent={q.postContent}
@@ -212,7 +223,9 @@ const Home: React.FC = () => {
                       }}
                       details={q.details}
                       tags={q.tags}
-                      from={q.from ?? ''} className={''}                    />
+                      from={q.from ?? ''}
+                      className={''}
+                    />
                   );
                 })}
                 <IonButton id="view-calendar" routerLink="/calendar" routerDirection="forward">
@@ -224,11 +237,16 @@ const Home: React.FC = () => {
           </IonCard>
         </div>
         <CreatePostModal
-          ref={modal}
+          ref={postModal}
           trigger={'create-post'}
           input={input}
           media={media}
           onDismiss={(_e: IonModalCustomEvent<OverlayEventDetail>): void => {}}
+        />
+        <AnnouncementsModal
+          ref={announcementsModal}
+          trigger={'view-announcements'}
+          onDismiss={function (_e: any): void {}}
         />
       </IonContent>
     </IonPage>
