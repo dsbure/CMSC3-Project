@@ -44,6 +44,7 @@ import './theme/variables.css';
 import './main.css';
 
 import { USER } from './constants';
+import Account from './pages/Account';
 import Calendar from './pages/Calendar';
 import Chats from './pages/Chats';
 import Home from './pages/Home';
@@ -81,7 +82,7 @@ const App: React.FC = () => (
           </IonTabButton>
           <IonTabButton tab="spacer" disabled={true} href="/">
           </IonTabButton>
-          <IonTabButton tab="account" href="" onClick={() => alert("na para bang wa ko gikapoy </3")}>
+          <IonTabButton tab="account" href="/account">
             <IonIcon id="account-icon">
               <img src={USER.pfpURL} />
             </IonIcon>
@@ -93,6 +94,7 @@ const App: React.FC = () => (
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/chats" element={<Chats />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/account" element={<Account />} />
           <Route path="/" element={<Navigate to="/home" replace />} />
         </IonRouterOutlet>
       </IonTabs>

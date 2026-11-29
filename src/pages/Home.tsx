@@ -1,6 +1,5 @@
 import type { IonModalCustomEvent, OverlayEventDetail } from '@ionic/core';
 import {
-  IonAvatar,
   IonButton,
   IonCard,
   IonCardContent,
@@ -14,7 +13,7 @@ import {
 } from '@ionic/react';
 import './Home.css';
 import '../theme/page.css';
-import { add, arrowForward, chatboxEllipsesOutline, heart, heartOutline, shareSocial } from 'ionicons/icons';
+import { add, arrowForward } from 'ionicons/icons';
 import { useEffect, useRef, useState } from 'react';
 
 import AppBar from '../components/AppBar';
@@ -22,100 +21,30 @@ import ShowMore from '../components/ShowMore';
 import CalItemCard from '../components/calendar/CalItemCard';
 import ChatUserCard from '../components/chats/ChatUserCard';
 import AnnouncementsModal from '../components/home/AnnouncementsModal';
+import CommentsModal from '../components/home/CommentsModal';
 import CreatePostModal from '../components/home/CreatePostModal';
-import { MediaItem } from '../components/home/MediaItem';
+import PostCard from '../components/home/PostCard';
 import { _onAddPost, ANNOUNCEMENTS, CALITEMS, CHATS, POSTS, UNI_NAME } from '../constants';
-import type { IPost } from '../interfaces/IPost';
+import type { IComment, IPost } from '../interfaces/IPost';
 import { getLastChat, toShortTimeString } from '../util';
-
-type PostCardProps = {
-  i: number;
-  sender: string;
-  postContent: string;
-  postMedia?: string[];
-  created: Date;
-
-  likes: number;
-  comments: number; // arraych
-};
-
-const PostCard: React.FC<PostCardProps> = ({
-  i,
-  sender,
-  postContent,
-  postMedia,
-  created,
-  likes,
-  comments,
-}: PostCardProps) => {
-  // backend where
-  const [liked, setLiked] = useState<boolean>(false);
-  return (
-    <div className="postcard">
-      <div className="post-content">
-        <ShowMore text={postContent} />
-      </div>
-      {postMedia ? (
-        <div className="media-preview">
-          {postMedia.map((q, i) => {
-            return <MediaItem key={i} media={q} isRemovable={false} />;
-          })}
-        </div>
-      ) : null}
-      <div className="post-footer">
-        <div className="post-info-container">
-          <IonAvatar className="account-icon">
-            <img
-              src={
-                'https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&rotate=-15&scale=0.7&seed=' +
-                encodeURIComponent(sender)
-              }
-            />
-          </IonAvatar>
-          <div className="post-info">
-            <p>{'from ' + sender}</p>
-            <p>{toShortTimeString(created)}</p>
-          </div>
-        </div>
-        <div className="post-actions">
-          <IonButton
-            fill="clear"
-            className={'post-action post-likes' + (liked ? ' liked' : '')}
-            onClick={() => setLiked((liked) => !liked)}
-          >
-            <IonIcon icon={liked ? heart : heartOutline} slot="start" />
-            {likes + (liked ? 1 : 0)}
-          </IonButton>
-          <IonButton fill="clear" className="post-action post-comment">
-            <IonIcon icon={chatboxEllipsesOutline} slot="start" />
-            {comments}
-          </IonButton>
-          <IonButton
-            fill="clear"
-            className="post-action post-share"
-            onClick={() => {
-              navigator.share({ url: '#' + i});
-            }}
-          >
-            <IonIcon icon={shareSocial} slot="start" />
-            Share
-          </IonButton>
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const Home: React.FC = () => {
   const router = useIonRouter();
   const [posts, setPosts] = useState<IPost[]>(POSTS);
-  const [_force, setForce] = useState(0);
   const postModal = useRef<HTMLIonModalElement>(null);
   const announcementsModal = useRef<HTMLIonModalElement>(null);
+  const commentsModal = useRef<HTMLIonModalElement>(null);
   const input = useRef<HTMLIonTextareaElement>(null);
   const media = useRef<HTMLInputElement>(null);
   const latestAnnouncement = ANNOUNCEMENTS.sort((a, b) => b.date.getTime() - a.date.getTime())[0];
+  const [comments, setComments] = useState<IComment[]>([]);
+  const [commentsOpen, setCommentsOpen] = useState<boolean>(false);
+  const openComments = (comments: IComment[]) => {
+    setCommentsOpen((open) => !open);
+    setComments((_comments) => comments);
+  };
 
+  const [_force, setForce] = useState(0);
   const _forceRender = () => setForce((_forceRender) => _forceRender + 1);
 
   useEffect(() => {
@@ -169,6 +98,7 @@ const Home: React.FC = () => {
                         postMedia={q.postMedia ?? undefined}
                         likes={q.likes}
                         comments={q.comments}
+                        openComments={openComments}
                       />
                     );
                   })}
@@ -243,10 +173,14 @@ const Home: React.FC = () => {
           media={media}
           onDismiss={(_e: IonModalCustomEvent<OverlayEventDetail>): void => {}}
         />
-        <AnnouncementsModal
-          ref={announcementsModal}
-          trigger={'view-announcements'}
-          onDismiss={function (_e: any): void {}}
+        <AnnouncementsModal ref={announcementsModal} trigger={'view-announcements'} onDismiss={(_e: any): void => {}} />
+        <CommentsModal
+          comments={comments}
+          ref={commentsModal}
+          isOpen={commentsOpen}
+          onDismiss={(_e: any): void => {
+            setCommentsOpen((_open) => false);
+          }}
         />
       </IonContent>
     </IonPage>

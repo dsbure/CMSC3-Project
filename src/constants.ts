@@ -2,11 +2,15 @@ import type { IAnnounce } from './interfaces/IAnnounce';
 import type { ICalItem } from './interfaces/ICalItem';
 import type { IChatData } from './interfaces/IChat';
 import type { ICourseData } from './interfaces/ICourseData';
-import type { IPost } from './interfaces/IPost';
+import type { IComment, IPost } from './interfaces/IPost';
 
 export const USER = {
   name: 'Edgar Jay M. Navales',
   pfpURL: 'https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&rotate=-15&scale=0.7&seed=Edgar Jay M. Navales',
+  bannerURL: '/oyasumi.png',
+  desc: '4-BSBio pero ang naenrollan kay bsds </3\nhe/him',
+  uni: 'NPU - Southern Mindanao',
+  program: 'BS in Biology',
 };
 
 export const UNI_LOGO = '/npusm.svg';
@@ -413,7 +417,7 @@ export const POSTS: IPost[] = [
   },
   {
     sender: _getRandomName(),
-    postContent: 'Hi po! Is Zedrich Paraluman from 1-BSSecret single?????',
+    postContent: 'Hi po! Is Zedrich Paraluman from 4-BSSecret single?????',
     created: _generateRandomDate(),
     likes: _randRange(0, 99),
     comments: _randRange(0, 99),
@@ -426,7 +430,7 @@ export const POSTS: IPost[] = [
     comments: _randRange(0, 99),
   },
   {
-    sender: 'Edgar Jay M. Navales',
+    sender: USER.name,
     postContent: 'aynag enroll msu guys',
     created: _generateRandomDate(),
     likes: _randRange(0, 99),
@@ -674,6 +678,17 @@ export function _getRandomName(): string {
 }
 
 // placeholder funcsz
+export function _getQuoteUnquoteRealComments(amount: number): IComment[] {
+  const comments: IComment[] = [];
+  for (let i = 0; i < amount; i++) {
+    comments.push({
+      sender: _getRandomName(),
+      text: "Hi I am a real comment totally real not just generated AYG TANAW SA DATE",
+      created: _generateRandomDate()
+    });
+  }
+  return comments;
+}
 function _randRange(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min) + min);
 }

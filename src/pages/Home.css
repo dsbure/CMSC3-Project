@@ -80,3 +80,14 @@ div[data-rmiz-modal-overlay='visible'] {
     }
   }
 }
+
+#create-comment {
+  display: flex;
+  flex-direction: column;
+
+  ion-textarea {
+    background: var(--ion-card-background);
+    padding-left: 1em;
+    padding-right: 1em
+  }
+}
