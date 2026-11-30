@@ -16,18 +16,17 @@ import AppBar from '../components/AppBar';
 import CommentsModal from '../components/home/CommentsModal';
 import PostCard from '../components/home/PostCard';
 import { _onAddPost, POSTS, UNI_NAME, USER } from '../constants';
-import type { IComment, IPost } from '../interfaces/IPost';
+import type { IPost } from '../interfaces/IPost';
 
 const Account: React.FC = () => {
   const [posts, setPosts] = useState<IPost[]>(POSTS);
   const commentsModal = useRef<HTMLIonModalElement>(null);
-  const [comments, setComments] = useState<IComment[]>([]);
+  const [post, setPost] = useState<IPost>(POSTS[0]);
   const [commentsOpen, setCommentsOpen] = useState<boolean>(false);
-  const openComments = (comments: IComment[]) => {
+  const openComments = (post: IPost) => {
     setCommentsOpen((open) => !open);
-    setComments((_comments) => comments);
+    setPost((_post) => post);
   };
-
   const [_force, setForce] = useState(0);
   const _forceRender = () => setForce((_forceRender) => _forceRender + 1);
 
@@ -50,17 +49,11 @@ const Account: React.FC = () => {
                 {posts
                   .filter((e) => e.sender === USER.name)
                   .sort((a, b) => b.created.getTime() - a.created.getTime())
-                  .map((q, i) => {
+                  .map((q, _i) => {
                     return (
                       <PostCard
-                        i={i}
-                        key={i}
-                        sender={q.sender}
-                        postContent={q.postContent}
-                        created={q.created}
-                        postMedia={q.postMedia ?? undefined}
-                        likes={q.likes}
-                        comments={q.comments}
+                        key={q.id}
+                        post={q}
                         openComments={openComments}
                       />
                     );
@@ -90,7 +83,7 @@ const Account: React.FC = () => {
           </IonCard>
         </div>
         <CommentsModal
-          comments={comments}
+          post={post}
           ref={commentsModal}
           isOpen={commentsOpen}
           onDismiss={(_e: any): void => {

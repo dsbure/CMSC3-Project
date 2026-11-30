@@ -15,27 +15,30 @@ import {
 import { add, close } from 'ionicons/icons';
 import { useEffect, useRef, useState, type Ref } from 'react';
 
-import { USER } from '../../constants';
-import type { IComment } from '../../interfaces/IPost';
+import { _addCommentOnPost, _onAddPost, USER } from '../../constants';
+import type { IPost } from '../../interfaces/IPost';
 import { toShortTimeString } from '../../util';
 import ShowMore from '../ShowMore';
 
 type CommentsModalProps = {
-  comments: IComment[];
+  post: IPost;
   ref: Ref<HTMLIonModalElement>;
   isOpen: boolean;
   onDismiss: (e: any) => void;
 };
 
-const CommentsModal: React.FC<CommentsModalProps> = ({ comments, ref, isOpen, onDismiss }) => {
-  const [addedComments, setAddedComments] = useState<IComment[]>([]);
+const CommentsModal: React.FC<CommentsModalProps> = ({ post, ref, isOpen, onDismiss }) => {
+  const comments = post.comments;
   const inputRef = useRef<HTMLIonTextareaElement>(null);
   const sortedComments = comments.sort((a, b) => b.created.getTime() - a.created.getTime());
   const [_force, setForce] = useState(0);
   const _forceRender = () => setForce((_forceRender) => _forceRender + 1);
   useEffect(() => {
-    return () => setAddedComments((_e) => []);
-  }, [comments]);
+    const unsub = _onAddPost(() => {
+      _forceRender();
+    });
+    return () => unsub();
+  }, []);
   return (
     <IonModal id="comments-modal" ref={ref} isOpen={isOpen} onWillDismiss={(event) => onDismiss(event)}>
       <IonHeader>
@@ -60,15 +63,11 @@ const CommentsModal: React.FC<CommentsModalProps> = ({ comments, ref, isOpen, on
             onClick={() => {
               if (!inputRef?.current) return;
               if (!inputRef?.current?.value?.trim()) return;
-              setAddedComments((addedComments) => {
-                addedComments.push({
-                  sender: USER.name,
-                  text: inputRef.current?.value ?? '',
-                  created: new Date(),
-                });
-                return addedComments;
+              _addCommentOnPost(post, {
+                sender: USER.name,
+                text: inputRef.current.value,
+                created: new Date(),
               });
-              _forceRender();
               inputRef.current.value = '';
             }}
           >
@@ -77,29 +76,6 @@ const CommentsModal: React.FC<CommentsModalProps> = ({ comments, ref, isOpen, on
           </IonButton>
           <IonTextarea ref={inputRef} placeholder="Aa" />
         </div>
-        {addedComments.filter(e => e.text !== '').reverse().map((q, i) => {
-          return (
-            <IonCard key={i} className="comment-card">
-              <IonCardContent className="comment-content">
-                <ShowMore text={q.text} />
-                <div className="post-info-container">
-                  <IonAvatar className="account-icon">
-                    <img
-                      src={
-                        'https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&rotate=-15&scale=0.7&seed=' +
-                        encodeURIComponent(q.sender)
-                      }
-                    />
-                  </IonAvatar>
-                  <div className="post-info">
-                    <p>{'from ' + q.sender}</p>
-                    <p>{toShortTimeString(q.created)}</p>
-                  </div>
-                </div>
-              </IonCardContent>
-            </IonCard>
-          );
-        })}
         {sortedComments.map((q, i) => {
           return (
             <IonCard key={i} className="comment-card">

@@ -1,4 +1,5 @@
 export interface IPost {
+  id: string;
   sender: string;
   // TODO: add mediaaaaaargh
   postContent: string;
@@ -6,7 +7,8 @@ export interface IPost {
   created: Date;
 
   likes: number;
-  comments: number; // arraych
+  isLiked?: boolean;
+  comments: IComment[]; // arraych
 };
 
 export interface IComment {

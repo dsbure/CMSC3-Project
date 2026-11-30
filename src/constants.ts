@@ -375,6 +375,7 @@ export const CHATS: IChatData = {
 
 export const POSTS: IPost[] = [
   {
+    id: self.crypto.randomUUID(),
     sender: 'The Microscope - NPU-SM',
     postContent:
       "SPORTS NEWS | 𝘾𝙉𝙎 𝙅𝘼𝘾𝙆 𝙊'𝙇𝘼𝙉𝙏𝙀𝙍𝙉𝙎 𝘽𝘼𝙂 𝙏𝙃𝙀 𝙒𝙄𝙉 𝙁𝙍𝙊𝙈 𝘾𝙀𝘼 𝙍𝙀𝘼𝙋𝙀𝙍𝙎 𝙄𝙉 𝙎𝙋𝙊𝙍𝙏𝙎𝘽𝘼𝙇𝙇 𝙃𝘼𝙏𝙎 𝙈𝙀𝙉 \n \
@@ -389,9 +390,10 @@ export const POSTS: IPost[] = [
     created: new Date(),
     postMedia: ['https://i.ibb.co/SDK5Lspt/Frame-223.png'],
     likes: 592,
-    comments: 87,
+    comments: _getQuoteUnquoteRealComments(87),
   },
   {
+    id: self.crypto.randomUUID(),
     sender: _getRandomName(),
     postContent:
       "I wish I never met you \n \
@@ -406,42 +408,47 @@ export const POSTS: IPost[] = [
     I don't even know you",
     created: new Date(2026, 7, 15, 12, 2),
     likes: _randRange(0, 99),
-    comments: _randRange(0, 99),
+    comments: _getQuoteUnquoteRealComments(_randRange(0, 99)),
   },
   {
+    id: self.crypto.randomUUID(),
     sender: _getRandomName(),
     postContent: '🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮🤮',
     created: _generateRandomDate(),
     likes: _randRange(0, 99),
-    comments: _randRange(0, 99),
+    comments: _getQuoteUnquoteRealComments(_randRange(0, 99)),
   },
   {
+    id: self.crypto.randomUUID(),
     sender: _getRandomName(),
     postContent: 'Hi po! Is Zedrich Paraluman from 4-BSSecret single?????',
     created: _generateRandomDate(),
     likes: _randRange(0, 99),
-    comments: _randRange(0, 99),
+    comments: _getQuoteUnquoteRealComments(_randRange(0, 99)),
   },
   {
+    id: self.crypto.randomUUID(),
     sender: _getRandomName(),
     postContent: 'KALIBANGON KOOOOOOO TABANG',
     created: _generateRandomDate(),
     likes: _randRange(0, 99),
-    comments: _randRange(0, 99),
+    comments: _getQuoteUnquoteRealComments(_randRange(0, 99)),
   },
   {
+    id: self.crypto.randomUUID(),
     sender: USER.name,
     postContent: 'aynag enroll msu guys',
     created: _generateRandomDate(),
     likes: _randRange(0, 99),
-    comments: _randRange(0, 99),
+    comments: _getQuoteUnquoteRealComments(_randRange(0, 99)),
   },
   {
+    id: self.crypto.randomUUID(),
     sender: _getRandomName(),
     postContent: 'hi guys',
     created: _generateRandomDate(),
     likes: _randRange(0, 99),
-    comments: _randRange(0, 99),
+    comments: _getQuoteUnquoteRealComments(_randRange(0, 99)),
   },
 ];
 
@@ -638,6 +645,7 @@ export const ANNOUNCEMENTS: IAnnounce[] = [
     ],
   },
 ];
+// placeholder funcsz
 export function _getRandomName(): string {
   const _NAMES: string[] = [
     'Edgar Jay M. Navales',
@@ -676,8 +684,6 @@ export function _getRandomName(): string {
   ];
   return _NAMES[Math.round(Math.random() * _NAMES.length)];
 }
-
-// placeholder funcsz
 export function _getQuoteUnquoteRealComments(amount: number): IComment[] {
   const comments: IComment[] = [];
   for (let i = 0; i < amount; i++) {
@@ -701,14 +707,31 @@ const pSubscribers: (() => void)[] = [];
 const cSubscribers: (() => void)[] = [];
 export function _addPost(postText: string, sender: string, postMedia?: string[]): void {
   POSTS.push({
+    id: self.crypto.randomUUID(),
     sender: sender,
     postContent: postText,
     postMedia: [...(postMedia ?? [])],
     likes: 0,
-    comments: 0,
+    comments: [],
     created: new Date(),
   });
   console.log(POSTS);
+  pSubscribers.forEach((e) => {
+    e();
+  });
+}
+export function _togglePostLike(post: IPost): void {
+  if (!POSTS.includes(post)) return;
+  const isLiked: boolean = post.isLiked ?? false;
+  POSTS.find(e => e.id === post.id)!.isLiked = !isLiked;
+  POSTS.find(e => e.id === post.id)!.likes += !isLiked ? 1 : -1;
+  pSubscribers.forEach((e) => {
+    e();
+  });
+}
+export function _addCommentOnPost(post: IPost, comment: IComment): void {
+  if (!POSTS.includes(post)) return;
+  POSTS.find(e => e.id === post.id)?.comments.push(comment);
   pSubscribers.forEach((e) => {
     e();
   });
