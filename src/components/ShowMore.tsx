@@ -7,11 +7,11 @@ type ShowMoreProps = {
   minLines?: number;
 };
 
-const ShowMore: React.FC<ShowMoreProps> = ({ text, length = 87, minLines = 4 }) => {
+const ShowMore: React.FC<ShowMoreProps> = ({ text, length = 250, minLines = 4 }) => {
   const [isExpanded, setExpanded] = useState<boolean>(false);
   const truncatedDirect = ellipsize(text, length);
   const truncatedLines = text.split('\n').slice(0, minLines).join('\n');
-  const truncated = truncatedDirect.length > truncatedLines.length ? truncatedDirect : truncatedLines;
+  const truncated = truncatedDirect.length < truncatedLines.length ? truncatedDirect : truncatedLines;
   const isTruncated = !(truncated === text);
   return (
     <>
