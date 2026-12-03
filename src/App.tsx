@@ -60,7 +60,7 @@ const App: React.FC = () => (
       <IonTabs>
         <IonTabBar slot="bottom" id="tab-bar">
           <IonTabButton tab="home-logo" href="/">
-            <IonIcon aria-hidden="true" icon={school} />
+            <IonIcon aria-hidden="true" icon={"/logo-neutral.svg"} id="bar-logo"/>
           </IonTabButton>
           <IonTabButton tab="spacer" disabled={true} href="/">
           </IonTabButton>

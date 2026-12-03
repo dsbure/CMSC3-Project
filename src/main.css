@@ -22,7 +22,9 @@ html {
     text-decoration: underline;
   }
 }
-
+#bar-logo {
+  scale: 1.25;
+}
 @media (min-width: 600px) {
     ion-tabs {
         flex-direction: row-reverse;
