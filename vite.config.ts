@@ -1,4 +1,4 @@
-import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
+﻿import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import legacy from '@vitejs/plugin-legacy';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -57,7 +57,7 @@ function localBlobUploadPlugin(): Plugin {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), localBlobUploadPlugin(), legacy(), VitePWA({ registerType: 'autoUpdate' })],
+  plugins: [react(), localBlobUploadPlugin(), legacy(), VitePWA({ registerType: 'autoUpdate', workbox: { maximumFileSizeToCacheInBytes: 6 * 1024 * 1024 } })],
   test: {
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',

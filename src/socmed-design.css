@@ -1,4 +1,4 @@
-/* ===== BACKGROUND (shader) ===== */
+﻿/* ===== BACKGROUND (shader) ===== */
 html,
 body {
   background: #f0d9c6;
@@ -1286,7 +1286,6 @@ html body #calendar-container ion-datetime::part(wheel-item active) {
     box-shadow: 0 0 18px rgba(255, 122, 24, 0.75), 0 0 4px rgba(232, 38, 107, 0.6);
   }
 
-  html body #calendar-container ion-datetime::part(datetime-header):hover ::slotted(*),
   html body #calendar-container ion-datetime::part(datetime-header):hover {
     color: #ffffff;
   }
