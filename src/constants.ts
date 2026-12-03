@@ -623,7 +623,7 @@ export const ANNOUNCEMENTS: IAnnounce[] = [
       Grade 12: 1 Student Sacrifice to BS Computer Science (please free me from this hell), Certifide Bonafied Copy of Declaration of War Against Grade 11, Isang Section Hilig sa Scatter, Isang STEM section na mala-HUMSS, Isang section na over na sa study first gagi kasabot na ko\n \
       \n \
       Fleas comply with the requirements on or before the specified date: ang araw na macrushback ko </3",
-    date: _generateRandomDate(),
+    date: new Date(),
     media: [
       'https://t2.genius.com/unsafe/1024x1024/https%3A%2F%2Fimages.genius.com%2F9a860641d4841b34b0ada211d649f66b.1000x1000x1.png',
     ],
