@@ -1,9 +1,9 @@
 import { IonButton, IonCardContent, IonCardHeader, IonCardTitle, IonIcon, IonInput } from '@ionic/react';
 import './ChatScreen.css';
-import { arrowBack, send } from 'ionicons/icons';
+import { arrowBack, send, trash } from 'ionicons/icons';
 import { useEffect, useRef, useState } from 'react';
 
-import { _addChat } from '../../constants';
+import { _addChat, _removeChat } from '../../constants';
 import type { IChat } from '../../interfaces/IChat';
 import { toShortTimeString } from '../../util';
 
@@ -13,34 +13,50 @@ type ChatScreenProps = {
   back: () => void;
 };
 type ChatBubbleProps = {
+  id: string;
   chatText: string;
   isSender: boolean;
   sent: Date;
+  sending: boolean;
 };
 
-const ChatBubble: React.FC<ChatBubbleProps> = ({ chatText, isSender, sent }: ChatBubbleProps) => {
+const ChatBubble: React.FC<ChatBubbleProps> = ({ id, chatText, isSender, sent, sending }: ChatBubbleProps) => {
   return (
-    <div className={'chat-bubble' + (isSender ? ' sender' : '')}>
-      <div className="chat-content">{chatText}</div>
-      <div className="chat-sent">{toShortTimeString(sent)}</div>
+    <div className={'chat-bubble' + (isSender ? ' sender' : '') + (sending ? ' sending' : '')}>
+      {isSender ? (
+        <IonButton size="small" shape="round" fill="clear" color="dark" onClick={async () => {
+          await _removeChat(id);
+        }}>
+          <IonIcon icon={trash} slot="icon-only" />
+        </IonButton>
+      ) : null}
+      <div>
+        <div className="chat-content">{chatText}</div>
+        <div className="chat-sent">{toShortTimeString(sent)}</div>
+      </div>
     </div>
   );
 };
 
 const ChatScreen: React.FC<ChatScreenProps> = ({ chatName, chats, back }: ChatScreenProps) => {
+  const [isSending, setSending] = useState<boolean>(false);
   const [currentChat, setCurrentChat] = useState<boolean>(false);
   const sortedChats: IChat[] = chats?.sort((a, b) => {
+    b.sent = new Date(b.sent);
+    a.sent = new Date(a.sent);
     return a.sent.getTime() - b.sent.getTime();
   });
   const inputRef = useRef<HTMLIonInputElement | null>(null);
   const botRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    botRef.current?.scrollIntoView({ block: "start" });
+    botRef.current?.scrollIntoView({ block: 'start' });
   }, [chats, currentChat]);
   const submitChat = (): void => {
-    inputRef.current?.getInputElement().then((e) => {
+    inputRef.current?.getInputElement().then(async (e) => {
       if (!e.value.trim()) return;
-      _addChat(e.value, chatName);
+      setSending((_s) => true);
+      await _addChat(e.value, chatName);
+      setSending((_s) => false);
       setCurrentChat((_currentChat: boolean) => !_currentChat);
       e.value = '';
     });
@@ -57,8 +73,9 @@ const ChatScreen: React.FC<ChatScreenProps> = ({ chatName, chats, back }: ChatSc
       )}
       <IonCardContent className="chat-scroll">
         {sortedChats?.map((q, i) => {
-          return <ChatBubble key={i} chatText={q.chatText} isSender={q.isSender} sent={q.sent} />;
+          return <ChatBubble key={i} id={q.id} chatText={q.chatText} isSender={q.isSender} sent={q.sent} sending={false} />;
         })}
+        {isSending ? <ChatBubble chatText="Sending..." id={""} isSender={true} sent={new Date()} sending={true} /> : null}
         <div ref={botRef}></div>
         {sortedChats == null ? (
           <h1>Click on a chat to continue.</h1>

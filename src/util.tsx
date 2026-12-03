@@ -7,6 +7,8 @@ export function toShortTimeString(date: Date): string {
 
 export function getLastChat(chats: IChat[]): IChat {
   return chats.sort((a: IChat, b: IChat) => {
+    b.sent = new Date(b.sent);
+    a.sent = new Date(a.sent);
     return a.sent.getTime() - b.sent.getTime();
   })[chats.length - 1];
 }

@@ -31,6 +31,7 @@ type CreatePostModalProps = {
 
 const CreatePostModal: React.FC<CreatePostModalProps> = ({ ref, trigger, input, media, onDismiss }: CreatePostModalProps) => {
   const [time, setTime] = useState<Date>(new Date());
+  const [isCreating, setCreating] = useState<boolean>(false);
   const [currentMedia, setMedia] = useState<FileList | null>(null);
   const [mediaBlobs, setMediaBlobs] = useState<Blob[]>([]);
   const [mediaElements, setMediaElements] = useState<string[]>([]);
@@ -77,17 +78,20 @@ const CreatePostModal: React.FC<CreatePostModalProps> = ({ ref, trigger, input, 
       <IonHeader>
         <IonToolbar>
           <IonButtons slot="start">
-            <IonButton
-              onClick={() => {
-                clearMedia();
-                // @ts-expect-error ref
-                ref.current?.dismiss();
-              }}
-            >
-              <IonIcon slot="icon-only" icon={close} />
-            </IonButton>
+            {
+              isCreating ? null :
+                <IonButton
+                  onClick={() => {
+                    clearMedia();
+                    // @ts-expect-error ref
+                    ref.current?.dismiss();
+                  }}
+                >
+                  <IonIcon slot="icon-only" icon={close} />
+                </IonButton>
+            }
           </IonButtons>
-          <IonTitle>Create Post</IonTitle>
+          <IonTitle>{isCreating ? 'Creating Post...' : 'Create Post'}</IonTitle>
         </IonToolbar>
       </IonHeader>
       <IonContent>
@@ -126,10 +130,14 @@ const CreatePostModal: React.FC<CreatePostModalProps> = ({ ref, trigger, input, 
               // @ts-expect-error ref
               if (!input.current?.value.trim()) return;
               clearMedia();
+              setCreating(_c => true);
               // @ts-expect-error ref
-              _addPost(input.current?.value, USER.name, mediaBlobs);
-              // @ts-expect-error ref
-              ref.current?.dismiss();
+              _addPost(input.current?.value, USER.name, mediaBlobs)
+                .then(() => {
+                  setCreating(_c => false);
+                  // @ts-expect-error ref
+                  ref.current?.dismiss();
+                })
             }}>
               Create
             </IonButton>

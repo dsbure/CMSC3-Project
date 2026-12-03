@@ -2,7 +2,7 @@ import { IonAlert, IonAvatar, IonButton, IonIcon, useIonToast } from '@ionic/rea
 import { heart, heartOutline, chatboxEllipsesOutline, shareSocial, trash } from 'ionicons/icons';
 import { useEffect, useState } from 'react';
 
-import { _getQuoteUnquoteRealComments, _getRandomName, _removePost, _togglePostLike, log, USER } from '../../constants';
+import { _getFile, _getQuoteUnquoteRealComments, _getRandomName, _removePost, _togglePostLike, log, USER } from '../../constants';
 import type { IPost } from '../../interfaces/IPost';
 import { toShortTimeString } from '../../util';
 import ShowMore from '../ShowMore';
@@ -16,6 +16,7 @@ type PostCardProps = {
 
 const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps) => {
   const [toast] = useIonToast();
+  const [isDeleting, setDeleting] = useState<boolean>(false);
   const [media, setMedia] = useState<string[]>([]);
   const isSender = post.sender === USER.name;
 
@@ -24,12 +25,12 @@ const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps
       const urls: string[] = await Promise.all(
         (post.postMedia ?? []).map(async (q, _i) => {
           log(q);
-          const file = await navigator.storage
-            .getDirectory()
-            .then((e) => e.getFileHandle(q))
-            .then((e) => e.getFile());
-          const fileURL = URL.createObjectURL(file);
-          return fileURL;
+          // const file = await navigator.storage
+          //   .getDirectory()
+          //   .then((e) => e.getFileHandle(q))
+          //   .then((e) => e.getFile());
+          // const fileURL = URL.createObjectURL(file);
+          return URL.createObjectURL(await _getFile(q));
         })
       );
       setMedia((_media) => urls);
@@ -121,13 +122,15 @@ const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps
       <IonAlert
         trigger={'post-delete-' + post.id}
         header="Are you sure you want to delete this post?"
-        message="This action cannot be undone."
+        message={isDeleting ? "Deleting post..." :"This action cannot be undone."}
         buttons={[
           {
             text: 'Delete',
             role: 'delete',
-            handler: () => {
-              _removePost(post);
+            handler: async () => {
+              setDeleting(_d => true);
+              await _removePost(post);
+              setDeleting(_d => false);
             },
           },
           {
