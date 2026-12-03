@@ -1,9 +1,6 @@
 import {
   IonCard,
   IonCardContent,
-  IonCardHeader,
-  IonCardTitle,
-  IonChip,
   IonContent,
   IonPage,
   IonTitle,
@@ -15,7 +12,10 @@ import { useState, useEffect, useRef } from 'react';
 import AppBar from '../components/AppBar';
 import CommentsModal from '../components/home/CommentsModal';
 import PostCard from '../components/home/PostCard';
-import { _onAddPost, POSTS, UNI_NAME, USER } from '../constants';
+import { _onAddPost, POSTS, UNI_LOGO, UNI_NAME, USER } from '../constants';
+import logo from '../assets/socollegemed-logo.png';
+import signature from '../assets/signature.png';
+import Lanyard from '../components/Lanyard';
 import type { IPost } from '../interfaces/IPost';
 
 const Account: React.FC = () => {
@@ -27,6 +27,7 @@ const Account: React.FC = () => {
     setCommentsOpen((open) => !open);
     setPost((_post) => post);
   };
+  const [flipped, setFlipped] = useState<boolean>(false);
   const [_force, setForce] = useState(0);
   const _forceRender = () => setForce((_forceRender) => _forceRender + 1);
 
@@ -48,12 +49,7 @@ const Account: React.FC = () => {
               <IonCardContent>
                 {posts
                   .filter((e) => e.sender === USER.name)
-                  .sort((a, b) => {
-                    // this is absurd
-                    b.created = new Date(b.created);
-                    a.created = new Date(a.created);
-                    return (b.created as Date).getTime() - (a.created as Date).getTime();
-                  })
+                  .sort((a, b) => b.created.getTime() - a.created.getTime())
                   .map((q, _i) => {
                     return (
                       <PostCard
@@ -68,22 +64,70 @@ const Account: React.FC = () => {
           </IonCard>
           <IonCard>
             <IonCard id="account-card">
-              <img src={USER.bannerURL} alt="Banner" id="account-banner" />
-              <IonCardHeader>
-                <img src={USER.pfpURL} alt="Profile Picture" id="account-profile" />
-                <div>
-                  <IonCardTitle>{USER.name}</IonCardTitle>
-                  <span>
-                    <IonChip>{USER.uni}</IonChip>
-                    <IonChip>{USER.program}</IonChip>
-                  </span>
+              <div className="id-hang">
+              <Lanyard />
+              <div
+                className="id-scene"
+                role="button"
+                tabIndex={0}
+                aria-label="Student ID card, tap to flip"
+                onClick={() => setFlipped((f) => !f)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setFlipped((f) => !f);
+                  }
+                }}
+              >
+                <div className={`id-flip${flipped ? ' is-flipped' : ''}`}>
+                  {/* FRONT */}
+                  <div className="id-face id-front">
+                    <div className="id-top">
+                      <img src={UNI_LOGO} alt="" className="id-school-logo" />
+                      <div className="id-school">
+                        <span className="id-school-name">{USER.uni}</span>
+                        <span className="id-label">STUDENT IDENTIFICATION</span>
+                      </div>
+                    </div>
+                    <div className="id-main">
+                      <div className="id-photo">
+                        <img src={USER.bannerURL} alt="ID photo" id="account-profile" />
+                      </div>
+                      <h2 className="id-name">{USER.name}</h2>
+                      <span className="id-value">{USER.program}</span>
+                      <span className="id-value id-value-sub">
+                        {'BSBio pero ang naenrollan kay bsds </3'}
+                        <br />
+                        he/him
+                      </span>
+                    </div>
+                    <div className="id-bottom">
+                      <span className="id-verified">&#10004; Verified on SoCollegeMed</span>
+                      <div className="id-barcode" />
+                    </div>
+                  </div>
+                  {/* BACK */}
+                  <div className="id-face id-back">
+                    <div className="id-stripe" />
+                    <div className="id-back-body">
+                      <img src={logo} alt="SoCollegeMed" className="id-back-logo" />
+                      <h3 className="id-back-title">Verified Student Member</h3>
+                      <p className="id-back-text">
+                        This card confirms that the holder is a verified college student on
+                        SoCollegeMed, the community for students and alumni.
+                      </p>
+                      <div className="id-sign-wrap">
+                        <img src={signature} alt="Signature" className="id-signature" />
+                        <div className="id-sign">AUTHORIZED MEMBER</div>
+                      </div>
+                    </div>
+                    <div className="id-bottom">
+                      <div className="id-barcode" />
+                    </div>
+                  </div>
                 </div>
-              </IonCardHeader>
-              <IonCardContent>
-                {USER.desc.split('\n').map((q, i) => (
-                  <p key={i}>{q}</p>
-                ))}
-              </IonCardContent>
+              </div>
+              </div>
             </IonCard>
           </IonCard>
         </div>

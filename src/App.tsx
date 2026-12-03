@@ -9,7 +9,7 @@ import {
   setupIonicReact,
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { calendar, chatbubbles, briefcase, home } from 'ionicons/icons';
+// import { calendar, chatbubbles, briefcase, home } from 'ionicons/icons';
 import { Navigate, Route } from 'react-router-dom';
 
 /* Core CSS required for Ionic components to work properly */
@@ -44,6 +44,11 @@ import './theme/variables.css';
 import './main.css';
 
 import { USER } from './constants';
+import iconHome from './assets/icon-home.png';
+import iconCalendar from './assets/icon-calendar.png';
+import iconChats from './assets/icon-chats.png';
+import iconResources from './assets/icon-resources.png';
+import iconSchool from './assets/icon-school.png';
 import Account from './pages/Account';
 import Calendar from './pages/Calendar';
 import Chats from './pages/Chats';
@@ -60,24 +65,24 @@ const App: React.FC = () => (
       <IonTabs>
         <IonTabBar slot="bottom" id="tab-bar">
           <IonTabButton tab="home-logo" href="/">
-            <IonIcon aria-hidden="true" icon={"/logo-neutral.svg"} id="bar-logo"/>
+            <img className="tab-icon" src={iconSchool} alt="" />
           </IonTabButton>
           <IonTabButton tab="spacer" disabled={true} href="/">
           </IonTabButton>
           <IonTabButton tab="home" href="/home">
-            <IonIcon aria-hidden="true" icon={home} />
+            <img className="tab-icon" src={iconHome} alt="" />
             <IonLabel>Home</IonLabel>
           </IonTabButton>
           <IonTabButton tab="calendar" href="/calendar">
-            <IonIcon aria-hidden="true" icon={calendar} />
+            <img className="tab-icon" src={iconCalendar} alt="" />
             <IonLabel>Calendar</IonLabel>
           </IonTabButton>
           <IonTabButton tab="chats" href="/chats">
-            <IonIcon aria-hidden="true" icon={chatbubbles} />
+            <img className="tab-icon" src={iconChats} alt="" />
             <IonLabel>Chats</IonLabel>
           </IonTabButton>
           <IonTabButton tab="resources" href="/resources">
-            <IonIcon aria-hidden="true" icon={briefcase} />
+            <img className="tab-icon" src={iconResources} alt="" />
             <IonLabel>Resources</IonLabel>
           </IonTabButton>
           <IonTabButton tab="spacer" disabled={true} href="/">
