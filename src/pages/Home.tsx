@@ -86,7 +86,12 @@ const Home: React.FC = () => {
                   Create Post
                 </IonButton>
                 {posts
-                  .sort((a, b) => b.created.getTime() - a.created.getTime())
+                  .sort((a, b) => {
+                    // this is absurd
+                    b.created = new Date(b.created);
+                    a.created = new Date(a.created);
+                    return (b.created as Date).getTime() - (a.created as Date).getTime();
+                  })
                   .map((q, _i) => {
                     return (
                       <PostCard

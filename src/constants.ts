@@ -376,24 +376,6 @@ export const CHATS: IChatData = {
 export const POSTS: IPost[] = [
   {
     id: self.crypto.randomUUID(),
-    sender: 'The Microscope - NPU-SM',
-    postContent:
-      "SPORTS NEWS | 𝘾𝙉𝙎 𝙅𝘼𝘾𝙆 𝙊'𝙇𝘼𝙉𝙏𝙀𝙍𝙉𝙎 𝘽𝘼𝙂 𝙏𝙃𝙀 𝙒𝙄𝙉 𝙁𝙍𝙊𝙈 𝘾𝙀𝘼 𝙍𝙀𝘼𝙋𝙀𝙍𝙎 𝙄𝙉 𝙎𝙋𝙊𝙍𝙏𝙎𝘽𝘼𝙇𝙇 𝙃𝘼𝙏𝙎 𝙈𝙀𝙉 \n \
-      \n \
-      Earlier this evening, the CNS...\n \
-      \n \
-      okay pretend may complete caption dito sorry lang haha\n \
-      \n \
-      #notasportswriter\n \
-      #intramurals\n \
-      #zimd",
-    created: new Date(),
-    postMedia: ['https://i.ibb.co/SDK5Lspt/Frame-223.png'],
-    likes: 592,
-    comments: _getQuoteUnquoteRealComments(87),
-  },
-  {
-    id: self.crypto.randomUUID(),
     sender: _getRandomName(),
     postContent:
       "I wish I never met you \n \
@@ -451,7 +433,6 @@ export const POSTS: IPost[] = [
     comments: _getQuoteUnquoteRealComments(_randRange(0, 99)),
   },
 ];
-
 export const CALITEMS: ICalItem[] = [
   {
     date: _generateRandomDate(),
@@ -689,8 +670,8 @@ export function _getQuoteUnquoteRealComments(amount: number): IComment[] {
   for (let i = 0; i < amount; i++) {
     comments.push({
       sender: _getRandomName(),
-      text: "Hi I am a real comment totally real not just generated AYG TANAW SA DATE",
-      created: _generateRandomDate()
+      text: 'Hi I am a real comment totally real not just generated AYG TANAW SA DATE',
+      created: _generateRandomDate(),
     });
   }
   return comments;
@@ -705,33 +686,56 @@ function _generateRandomDate(): Date {
 }
 const pSubscribers: (() => void)[] = [];
 const cSubscribers: (() => void)[] = [];
-export function _addPost(postText: string, sender: string, postMedia?: string[]): void {
+export async function _addPost(
+  postText: string,
+  sender: string,
+  postBlobs: Blob[],
+  likes?: number,
+  comments?: IComment[],
+): Promise<void> {
+  const id = self.crypto.randomUUID();
+  await Promise.all(
+    postBlobs.map(async (q, i) => await _storeBlob(q, id + '-' + i))
+  );
   POSTS.push({
-    id: self.crypto.randomUUID(),
+    id: id,
     sender: sender,
     postContent: postText,
-    postMedia: [...(postMedia ?? [])],
-    likes: 0,
-    comments: [],
+    postMedia: postBlobs.map((q, i) => {
+      const name = id + '-' + i;
+      return name;
+    }),
+    likes: likes ?? 0,
+    comments: comments ?? [],
     created: new Date(),
   });
-  console.log(POSTS);
+  localStorage.setItem('posts', JSON.stringify(POSTS));
   pSubscribers.forEach((e) => {
     e();
   });
 }
+export function _removePost(post: IPost): void {
+  POSTS.splice(0, POSTS.length, ...POSTS.filter((e) => e.id !== post.id));
+  localStorage.setItem('posts', JSON.stringify(POSTS));
+  pSubscribers.forEach((e) => {
+    e();
+  });
+}
+
 export function _togglePostLike(post: IPost): void {
   if (!POSTS.includes(post)) return;
   const isLiked: boolean = post.isLiked ?? false;
-  POSTS.find(e => e.id === post.id)!.isLiked = !isLiked;
-  POSTS.find(e => e.id === post.id)!.likes += !isLiked ? 1 : -1;
+  POSTS.find((e) => e.id === post.id)!.isLiked = !isLiked;
+  POSTS.find((e) => e.id === post.id)!.likes += !isLiked ? 1 : -1;
+  localStorage.setItem('posts', JSON.stringify(POSTS));
   pSubscribers.forEach((e) => {
     e();
   });
 }
 export function _addCommentOnPost(post: IPost, comment: IComment): void {
   if (!POSTS.includes(post)) return;
-  POSTS.find(e => e.id === post.id)?.comments.push(comment);
+  POSTS.find((e) => e.id === post.id)?.comments.push(comment);
+  localStorage.setItem('posts', JSON.stringify(POSTS));
   pSubscribers.forEach((e) => {
     e();
   });
@@ -760,3 +764,47 @@ export function _onAddChat(callback: () => void): () => void {
     cSubscribers.filter((e) => e !== callback);
   };
 }
+
+function _readFromLocalStorage() {
+  if (!localStorage.getItem('posts')) {
+  fetch('https://i.ibb.co/SDK5Lspt/Frame-223.png')
+    .then((e) => e.blob())
+    .then((e) => {
+      _addPost(
+        "SPORTS NEWS | 𝘾𝙉𝙎 𝙅𝘼𝘾𝙆 𝙊'𝙇𝘼𝙉𝙏𝙀𝙍𝙉𝙎 𝘽𝘼𝙂 𝙏𝙃𝙀 𝙒𝙄𝙉 𝙁𝙍𝙊𝙈 𝘾𝙀𝘼 𝙍𝙀𝘼𝙋𝙀𝙍𝙎 𝙄𝙉 𝙎𝙋𝙊𝙍𝙏𝙎𝘽𝘼𝙇𝙇 𝙃𝘼𝙏𝙎 𝙈𝙀𝙉 \n \
+  \n \
+  Earlier this evening, the CNS...\n \
+  \n \
+  okay pretend may complete caption dito sorry lang haha\n \
+  \n \
+  #notasportswriter\n \
+  #intramurals\n \
+  #zimd",
+        'The Microscope - NPU-SM',
+        [e],
+        592,
+        _getQuoteUnquoteRealComments(87),
+      );
+      localStorage.setItem('posts', JSON.stringify(POSTS));
+    });
+    return;
+  };
+  const localPosts = (JSON.parse(localStorage.getItem('posts')!) ?? POSTS) as IPost[];
+  POSTS.splice(0, POSTS.length, ...localPosts);
+  log(POSTS);
+}
+
+async function _storeBlob(blob: Blob, name: string) {
+  await navigator.storage
+    .getDirectory()
+    .then((e) => e.getFileHandle(name, { create: true }))
+    .then((e) => e.createWritable())
+    .then((e) => {
+      e.write(blob).then(() => e.close());
+    });
+}
+
+export function log(a: any): void {
+  console.log(a);
+}
+_readFromLocalStorage();

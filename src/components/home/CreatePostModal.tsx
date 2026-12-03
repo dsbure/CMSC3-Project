@@ -32,18 +32,23 @@ type CreatePostModalProps = {
 const CreatePostModal: React.FC<CreatePostModalProps> = ({ ref, trigger, input, media, onDismiss }: CreatePostModalProps) => {
   const [time, setTime] = useState<Date>(new Date());
   const [currentMedia, setMedia] = useState<FileList | null>(null);
+  const [mediaBlobs, setMediaBlobs] = useState<Blob[]>([]);
   const [mediaElements, setMediaElements] = useState<string[]>([]);
 
   useEffect(() => {
     if (currentMedia === null) return;
-    const files: string[] = [];
+    const fileURLs: string[] = [];
+    const files: Blob[] = [];
     for (const file of currentMedia) {
-      files.push(URL.createObjectURL(file));
+      files.push(file);
+      fileURLs.push(URL.createObjectURL(file));
     }
+    console.log(currentMedia.length, files.length);
     // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMediaBlobs(_mediaBlobs => [... new Set(files)]);
     setMediaElements((_mediaElements: string[]) => {
-      files.forEach((e) => {
-        _mediaElements.push(e)
+      fileURLs.forEach((e) => {
+        _mediaElements.push(e);
       });
       return [...new Set(_mediaElements)];
     });
@@ -122,7 +127,7 @@ const CreatePostModal: React.FC<CreatePostModalProps> = ({ ref, trigger, input, 
               if (!input.current?.value.trim()) return;
               clearMedia();
               // @ts-expect-error ref
-              _addPost(input.current?.value, USER.name, mediaElements);
+              _addPost(input.current?.value, USER.name, mediaBlobs);
               // @ts-expect-error ref
               ref.current?.dismiss();
             }}>

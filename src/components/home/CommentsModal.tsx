@@ -30,7 +30,12 @@ type CommentsModalProps = {
 const CommentsModal: React.FC<CommentsModalProps> = ({ post, ref, isOpen, onDismiss }) => {
   const comments = post.comments;
   const inputRef = useRef<HTMLIonTextareaElement>(null);
-  const sortedComments = comments.sort((a, b) => b.created.getTime() - a.created.getTime());
+  const sortedComments = comments.sort((a, b) => {
+    // this is absurd
+    b.created = new Date(b.created);
+    a.created = new Date(a.created);
+    return (b.created as Date).getTime() - (a.created as Date).getTime();
+  });
   const [_force, setForce] = useState(0);
   const _forceRender = () => setForce((_forceRender) => _forceRender + 1);
   useEffect(() => {
@@ -92,7 +97,7 @@ const CommentsModal: React.FC<CommentsModalProps> = ({ post, ref, isOpen, onDism
                   </IonAvatar>
                   <div className="post-info">
                     <p>{'from ' + q.sender}</p>
-                    <p>{toShortTimeString(q.created)}</p>
+                    <p>{toShortTimeString(new Date(q.created))}</p>
                   </div>
                 </div>
               </IonCardContent>

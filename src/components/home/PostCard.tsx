@@ -1,7 +1,8 @@
-import { IonAvatar, IonButton, IonIcon, useIonToast } from '@ionic/react';
-import { heart, heartOutline, chatboxEllipsesOutline, shareSocial } from 'ionicons/icons';
+import { IonAlert, IonAvatar, IonButton, IonIcon, useIonToast } from '@ionic/react';
+import { heart, heartOutline, chatboxEllipsesOutline, shareSocial, trash } from 'ionicons/icons';
+import { useEffect, useState } from 'react';
 
-import { _getQuoteUnquoteRealComments, _getRandomName, _togglePostLike } from '../../constants';
+import { _getQuoteUnquoteRealComments, _getRandomName, _removePost, _togglePostLike, log, USER } from '../../constants';
 import type { IPost } from '../../interfaces/IPost';
 import { toShortTimeString } from '../../util';
 import ShowMore from '../ShowMore';
@@ -15,6 +16,25 @@ type PostCardProps = {
 
 const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps) => {
   const [toast] = useIonToast();
+  const [media, setMedia] = useState<string[]>([]);
+  const isSender = post.sender === USER.name;
+
+  useEffect(() => {
+    (async () => {
+      const urls: string[] = await Promise.all(
+        (post.postMedia ?? []).map(async (q, _i) => {
+          log(q);
+          const file = await navigator.storage
+            .getDirectory()
+            .then((e) => e.getFileHandle(q))
+            .then((e) => e.getFile());
+          const fileURL = URL.createObjectURL(file);
+          return fileURL;
+        })
+      );
+      setMedia((_media) => urls);
+    })();
+  }, [post]);
   return (
     <div className="postcard">
       <div className="post-content">
@@ -22,7 +42,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps
       </div>
       {post.postMedia ? (
         <div className="media-preview">
-          {post.postMedia.map((q, i) => {
+          {media.map((q, i) => {
             return <MediaItem key={i} media={q} isRemovable={false} />;
           })}
         </div>
@@ -39,10 +59,10 @@ const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps
           </IonAvatar>
           <div className="post-info">
             <p>{'from ' + post.sender}</p>
-            <p>{toShortTimeString(post.created)}</p>
+            <p>{toShortTimeString(new Date(post.created))}</p>
           </div>
         </div>
-        <div className="post-actions">
+        <div className={'post-actions' + (isSender ? ' sender' : '')}>
           <IonButton
             fill="clear"
             className={'post-action post-likes' + (post.isLiked ? ' liked' : '')}
@@ -91,8 +111,31 @@ const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps
             <IonIcon icon={shareSocial} slot="start" />
             Share
           </IonButton>
+          {isSender ? (
+            <IonButton fill="clear" id={'post-delete-' + post.id} className="post-action post-delete">
+              <IonIcon icon={trash} slot="icon-only" />
+            </IonButton>
+          ) : null}
         </div>
       </div>
+      <IonAlert
+        trigger={'post-delete-' + post.id}
+        header="Are you sure you want to delete this post?"
+        message="This action cannot be undone."
+        buttons={[
+          {
+            text: 'Delete',
+            role: 'delete',
+            handler: () => {
+              _removePost(post);
+            },
+          },
+          {
+            text: 'Cancel',
+            role: 'cancel',
+          },
+        ]}
+      ></IonAlert>
     </div>
   );
 };

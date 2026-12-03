@@ -19,16 +19,23 @@ const ShowMore: React.FC<ShowMoreProps> = ({ text, length = 250, minLines = 4 })
         <>
           {isExpanded
             ? text.split('\n').map((q, i) => {
-                return <p key={i}>{q}</p>;
+                let final = <>{q}</>;
+                if (!q.trim()) final = <>&nbsp;</>;
+                return <p key={i}>{final}</p>;
               })
             : truncated.split('\n').map((q, i) => {
-                return <p key={i}>{q}</p>;
+                let final = <>{q}</>;
+                if (!q.trim() && i < minLines - 1) final = <>&nbsp;</>;
+                return <p key={i}>{final}</p>;
               })}
-          <strong className="show-more"
+          <strong
+            className="show-more"
             onClick={() => {
-              setExpanded(expanded => !expanded);
+              setExpanded((expanded) => !expanded);
             }}
-          >{isExpanded ? "Read Less..." : "Read More..." }</strong>
+          >
+            {isExpanded ? 'Show less...' : 'Read more...'}
+          </strong>
         </>
       ) : (
         text.split('\n').map((q, i) => {
