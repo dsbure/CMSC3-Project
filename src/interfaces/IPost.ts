@@ -12,6 +12,7 @@ export interface IPost {
 };
 
 export interface IComment {
+
   sender: string;
   text: string;
   created: Date;

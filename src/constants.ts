@@ -756,6 +756,18 @@ export function _addCommentOnPost(post: IPost, comment: IComment): void {
     e();
   });
 }
+export async function _removeComment(post: IPost, date: Date): Promise<void> {
+  POSTS.splice(0, POSTS.length, ...POSTS.map((q, _i) => {
+    if (q.id === post.id) {
+      q.comments = q.comments.filter(e => e.created.getTime() !== date.getTime());
+    }
+    return q;
+  }));
+  await _uploadJSON("posts.json", JSON.stringify(POSTS));
+  pSubscribers.forEach((e) => {
+    e();
+  });
+}
 export async function _addChat(chatText: string, chatName: string): Promise<void> {
   CHATS[chatName].push({
     id: self.crypto.randomUUID(),

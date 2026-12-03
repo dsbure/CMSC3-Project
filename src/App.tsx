@@ -9,7 +9,7 @@ import {
   setupIonicReact,
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { calendar, chatbubbles, briefcase, home, school } from 'ionicons/icons';
+import { calendar, chatbubbles, briefcase, home } from 'ionicons/icons';
 import { Navigate, Route } from 'react-router-dom';
 
 /* Core CSS required for Ionic components to work properly */

@@ -1,8 +1,16 @@
 import { IonAlert, IonAvatar, IonButton, IonIcon, useIonToast } from '@ionic/react';
-import { heart, heartOutline, chatboxEllipsesOutline, shareSocial, trash } from 'ionicons/icons';
+import { heart, heartOutline, chatboxEllipsesOutline, shareSocial, trash, warning } from 'ionicons/icons';
 import { useEffect, useState } from 'react';
 
-import { _getFile, _getQuoteUnquoteRealComments, _getRandomName, _removePost, _togglePostLike, log, USER } from '../../constants';
+import {
+  _getFile,
+  _getQuoteUnquoteRealComments,
+  _getRandomName,
+  _removePost,
+  _togglePostLike,
+  log,
+  USER,
+} from '../../constants';
 import type { IPost } from '../../interfaces/IPost';
 import { toShortTimeString } from '../../util';
 import ShowMore from '../ShowMore';
@@ -31,7 +39,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps
           //   .then((e) => e.getFile());
           // const fileURL = URL.createObjectURL(file);
           return URL.createObjectURL(await _getFile(q));
-        })
+        }),
       );
       setMedia((_media) => urls);
     })();
@@ -116,29 +124,71 @@ const PostCard: React.FC<PostCardProps> = ({ post, openComments }: PostCardProps
             <IonButton fill="clear" id={'post-delete-' + post.id} className="post-action post-delete">
               <IonIcon icon={trash} slot="icon-only" />
             </IonButton>
-          ) : null}
+          ) : (
+            <IonButton fill="clear" id={'post-delete-' + post.id} className="post-action post-report">
+              <IonIcon icon={warning} slot="icon-only" />
+            </IonButton>
+          )}
         </div>
       </div>
-      <IonAlert
-        trigger={'post-delete-' + post.id}
-        header="Are you sure you want to delete this post?"
-        message={isDeleting ? "Deleting post..." :"This action cannot be undone."}
-        buttons={[
-          {
-            text: 'Delete',
-            role: 'delete',
-            handler: async () => {
-              setDeleting(_d => true);
-              await _removePost(post);
-              setDeleting(_d => false);
+      {isSender ? (
+        <IonAlert
+          trigger={'post-delete-' + post.id}
+          header={'Are you sure you want to delete this post?'}
+          message={isDeleting ? 'Deleting post...' : 'This action cannot be undone.'}
+          buttons={[
+            {
+              text: 'Delete',
+              role: 'delete',
+              handler: async () => {
+                setDeleting((_d) => true);
+                await _removePost(post);
+                setDeleting((_d) => false);
+                toast({
+                  message: 'Post deleted!',
+                  duration: 1500,
+                  position: 'bottom',
+                });
+              },
             },
-          },
-          {
-            text: 'Cancel',
-            role: 'cancel',
-          },
-        ]}
-      ></IonAlert>
+            {
+              text: 'Cancel',
+              role: 'cancel',
+            },
+          ]}
+        ></IonAlert>
+      ) : (
+        <IonAlert
+          trigger={'post-delete-' + post.id}
+          header={'Report post?'}
+          buttons={[
+            {
+              text: 'Report',
+              role: 'report',
+              handler: async () => {
+                // setDeleting((_d) => true);
+                // await _removePost(post);
+                // setDeleting((_d) => false);
+                toast({
+                  message: 'Reported post to moderators...',
+                  duration: 1500,
+                  position: 'bottom',
+                });
+              },
+            },
+            {
+              text: 'Cancel',
+              role: 'cancel',
+            },
+          ]}
+          inputs={[
+            {
+              type: 'textarea',
+              placeholder: '(Recommended) Report reason...',
+            },
+          ]}
+        ></IonAlert>
+      )}
     </div>
   );
 };

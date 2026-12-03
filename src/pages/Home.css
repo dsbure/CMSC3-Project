@@ -57,11 +57,11 @@ div[data-rmiz-modal-overlay='visible'] {
   }
   .post-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 3fr 3fr 3fr 1fr;
     flex-grow: 1;
-    &.sender {
+    /*&.sender {
       grid-template-columns: 3fr 3fr 3fr 1fr;
-    }
+    }*/
     .post-action {
       transition: 0.15s;
       --background: color-mix(in srgb, var(--ion-color-primary) 10%, transparent);
@@ -92,5 +92,13 @@ div[data-rmiz-modal-overlay='visible'] {
     background: var(--ion-card-background);
     padding-left: 1em;
     padding-right: 1em
+  }
+}
+.comment-content {
+  .post-info-container > div {
+    gap: 0.5em;
+  }
+  .post-info-container {
+    justify-content: space-between;
   }
 }
