@@ -2031,3 +2031,396 @@ html body #content.account #account-posts h3,
 html body #content.account #account-posts h4 {
   color: #000 !important;
 }
+@media (prefers-color-scheme: dark) {
+
+/* ---------- 1. TOKENS ---------- */
+html:root {
+  color-scheme: dark;   /* native controls, scrollbars, form fields go dark */
+}
+
+html:root,
+html:root body {
+  /* the soft fade under the nav / chat header / chat input */
+  --fade-tint: rgba(0, 0, 0, 0.28);
+
+  /* Ionic's own variables (text, toolbar, datetime, inputs all read these) */
+  --ion-background-color: #14111f;
+  --ion-background-color-rgb: 20, 17, 31;
+  --ion-text-color: #f4ece6;
+  --ion-text-color-rgb: 244, 236, 230;
+  --ion-toolbar-color: #f4ece6;
+  --ion-tab-bar-color: #f4ece6;
+  --ion-card-color: rgba(244, 236, 230, 0.88);
+  --ion-item-color: #f4ece6;
+  --ion-placeholder-color: rgba(244, 236, 230, 0.5);
+
+  --ion-color-step-50: #1d1a29;
+  --ion-color-step-100: #272433;
+  --ion-color-step-150: #312e3d;
+  --ion-color-step-200: #3b3847;
+  --ion-color-step-250: #454251;
+  --ion-color-step-300: #4f4c5b;
+  --ion-color-step-350: #5a5766;
+  --ion-color-step-400: #656270;
+  --ion-color-step-450: #706d7b;
+  --ion-color-step-500: #7c7986;
+  --ion-color-step-550: #888592;
+  --ion-color-step-600: #95929e;
+  --ion-color-step-650: #a3a0ab;
+  --ion-color-step-700: #b1aeb8;
+  --ion-color-step-750: #bfbcc5;
+  --ion-color-step-800: #cecbd2;
+  --ion-color-step-850: #dddbe0;
+  --ion-color-step-900: #ebe9ed;
+  --ion-color-step-950: #f7f6f8;
+
+  /* this stylesheet's own dark tokens */
+  --dk-title: #ffffff;
+  --dk-text: #f4ece6;
+  --dk-text-dim: rgba(244, 236, 230, 0.62);
+  --dk-frost: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0.03) 100%);
+  --dk-frost-border: 1px solid rgba(255, 255, 255, 0.14);
+  --dk-frost-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --dk-glass: rgba(255, 255, 255, 0.07);
+  --dk-glass-border: 1px solid rgba(255, 255, 255, 0.12);
+  --dk-glass-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --dk-btn: linear-gradient(135deg, #4aa8ec 0%, #2f86d4 55%, #2368b0 100%);
+}
+
+/* ---------- 2. BACKGROUND ---------- */
+html:root,
+html:root body {
+  background: #14111f;
+}
+
+html:root #shader-bg {
+  background: linear-gradient(160deg, #3a2030 0%, #1f1a33 45%, #141a33 100%);
+}
+
+/* ---------- 3. SIDEBAR / TAB BAR ---------- */
+html:root #tab-bar {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 35%,
+    rgba(255, 150, 190, 0.08) 70%,
+    rgba(150, 130, 240, 0.14) 100%
+  ) !important;
+}
+
+/* resting border + shadow only: the orange hover glow from the light theme is kept */
+html:root #tab-bar:not(:hover):not(:focus-within) {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 1px 0 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html:root #tab-bar ion-tab-button {
+  --color: #f4ece6;
+  --color-selected: #ffffff;
+}
+
+html:root #tab-bar ion-tab-button.tab-selected {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+html:root #tab-bar ion-tab-button#tab-button-spacer,
+html:root #tab-bar ion-tab-button#tab-button-spacer:hover {
+  background: transparent !important;
+}
+
+html:root #tab-bar ion-label {
+  color: #f4ece6;
+}
+
+html:root #tab-bar ion-tab-button.tab-selected ion-label {
+  color: #ffffff;
+}
+
+html:root ion-tab-button .tab-icon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+/* If your logo artwork is dark-on-transparent and disappears, uncomment:
+html:root ion-header .site-logo,
+html:root #tab-bar .tab-logo-name {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+*/
+
+/* ---------- 4. SCROLLBAR ---------- */
+html:root ::-webkit-scrollbar-track,
+html:root ion-content::part(scroll)::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html:root ::-webkit-scrollbar-thumb,
+html:root ion-content::part(scroll)::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d9885c 0%, #c46d9f 55%, #8c75d1 100%);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background-clip: padding-box;
+}
+
+html:root ::-webkit-scrollbar-thumb:hover,
+html:root ion-content::part(scroll)::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f0976a 0%, #dc7fb4 55%, #a48bf0 100%);
+  background-clip: padding-box;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html:root * {
+    scrollbar-color: #c46d9f rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ---------- 5. FROSTED WIDGETS (every page) ---------- */
+html:root body :is(
+  #content.home #announcements-card,
+  #content.home #feed-card,
+  #content.home #chat-summ,
+  #content.home #cal-summ,
+  #content.calendar > ion-card#calendar-container,
+  #content.calendar > ion-card#side-card,
+  #content.resources > ion-card#side-card,
+  #content.resources > ion-card#course-screen,
+  #content.chats > ion-card#side-card,
+  #content.chats > ion-card#chat-area,
+  #content.account > ion-card#side-card
+) {
+  --background: transparent;
+  background: var(--dk-frost) !important;
+  border: var(--dk-frost-border) !important;
+  box-shadow: var(--dk-frost-shadow) !important;
+}
+
+/* ---------- 6. GLASS PARTS INSIDE THE WIDGETS ---------- */
+html:root body :is(
+  #content.home .postcard,
+  #content.home #cal-summ .cal-card,
+  #content.calendar #side-card .cal-card,
+  #content.resources .course-card,
+  #content.resources #course-screen > ion-card,
+  #content.resources .prof-card,
+  #content.resources .material-card,
+  #content.account #account-posts .postcard,
+  #content.account #account-posts ion-card:not(#account-posts)
+) {
+  background: var(--dk-glass) !important;
+  border: var(--dk-glass-border) !important;
+  box-shadow: var(--dk-glass-shadow) !important;
+}
+
+/* the course you opened */
+html:root body #content.resources .course-card.active {
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7), 0 10px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ---------- 7. TITLES (replaces the "black titles" rules) ---------- */
+html:root body :is(#content.home, #content.calendar, #content.resources) :is(ion-card-title, ion-title, h1, h2, h3, h4),
+html:root body #content.account #account-posts :is(ion-title, ion-card-title, h1, h2, h3, h4) {
+  color: var(--dk-title) !important;
+}
+
+/* ---------- 8. BUTTONS: deeper blue base, the heat hover is unchanged ---------- */
+html:root .btn-heat,
+html:root #view-announcements,
+html:root #create-post,
+html:root #view-chats,
+html:root #view-calendar,
+html:root body #content.resources .material-card ion-button,
+html:root body #chat-area .chat-input ion-button,
+html:root body #content.account ion-button,
+html:root ion-modal:is(#comments-modal, #review-modal) ion-button {
+  --background: var(--dk-btn);
+  --color: #ffffff;
+}
+
+/* ---------- 9. CHATS ---------- */
+
+/* search bar */
+html:root #chat-header #chat-search {
+  --background: rgba(36, 29, 50, 0.9);
+  --color: #f4ece6;
+  --placeholder-color: rgba(244, 236, 230, 0.55);
+  --icon-color: #f0a868;
+  --clear-button-color: #f0a868;
+}
+
+/* chat list bubbles: same five colors, much calmer */
+html:root #side-card .chat-card {
+  color: #f6eee8;
+  background: linear-gradient(145deg, rgba(var(--rgb), 0.36) 0%, rgba(var(--rgb), 0.16) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+html:root #side-card .chat-card:not(:hover) {
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html:root #side-card .chat-card:hover {
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html:root #side-card .chat-card.active {
+  border-color: #ffffff !important;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.85),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+html:root #side-card .chat-card::before {
+  background: rgba(var(--rgb), 0.26);
+}
+
+html:root #side-card .chat-card ion-avatar {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+html:root #side-card .chat-card ion-card-title {
+  color: #f6eee8;
+}
+
+html:root #side-card .chat-card .chat-card-time {
+  color: rgba(246, 238, 232, 0.6);
+}
+
+html:root #side-card .chat-card ion-card-subtitle {
+  color: rgba(246, 238, 232, 0.8);
+}
+
+/* messages inside an open chat */
+html:root body #chat-area .chat-bubble {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4ece6;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html:root body #chat-area .chat-bubble.sender {
+  background: linear-gradient(135deg, rgba(74, 168, 236, 0.6) 0%, rgba(35, 104, 176, 0.62) 100%);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* message box */
+html:root body #chat-area .chat-input ion-input {
+  --color: #f4ece6;
+  --placeholder-color: rgba(244, 236, 230, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4ece6;
+}
+
+/* ---------- 10. CALENDAR ---------- */
+html:root body #content.calendar ion-datetime {
+  --title-color: #ffffff;
+  --ion-text-color: #f4ece6;
+  --ion-color-step-600: rgba(244, 236, 230, 0.8);
+  --ion-color-step-650: rgba(244, 236, 230, 0.7);
+  color: #f4ece6;
+}
+
+html:root body #calendar-container ion-datetime {
+  --wheel-highlight-background: rgba(255, 255, 255, 0.12);
+  --background: transparent;
+}
+
+html:root body #content.calendar ion-datetime::part(calendar-day),
+html:root body #content.calendar ion-datetime::part(calendar-day today),
+html:root body #content.calendar ion-datetime::part(month-year-button),
+html:root body #content.calendar ion-datetime::part(calendar-header),
+html:root body #content.calendar ion-datetime::part(datetime-selected-date),
+html:root body #content.calendar ion-datetime::part(time-button) {
+  color: #f4ece6;
+}
+
+html:root body #content.calendar ion-datetime::part(calendar-day-disabled) {
+  color: rgba(244, 236, 230, 0.4);
+}
+
+/* must stay AFTER the calendar-day rule above (an active day also matches calendar-day) */
+html:root body #content.calendar ion-datetime::part(calendar-day active) {
+  color: #ffffff;
+}
+
+/* month / year wheel */
+html:root body #calendar-container ion-datetime::part(wheel) {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 55%, transparent 100%);
+}
+
+html:root body #content.calendar ion-datetime::part(wheel-item) {
+  color: rgba(244, 236, 230, 0.6);
+}
+
+html:root body #content.calendar ion-datetime::part(wheel-item active) {
+  color: #bfe6ff;
+  font-weight: 700;
+}
+
+/* selected-date banner (desktop). :not(:hover) keeps the heat hover working */
+@media (min-width: 801px) {
+  html:root body #calendar-container ion-datetime::part(datetime-header):not(:hover) {
+    background: var(--dk-btn);
+    box-shadow: 0 4px 12px rgba(35, 104, 176, 0.45);
+  }
+
+  html:root body #calendar-container ion-datetime::part(datetime-title),
+  html:root body #calendar-container ion-datetime::part(datetime-selected-date) {
+    color: #ffffff;
+  }
+}
+
+/* ---------- 11. MODALS (comments + reviews) ---------- */
+html:root ion-modal:is(#comments-modal, #review-modal) {
+  --box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+html:root ion-modal:is(#comments-modal, #review-modal)::part(content) {
+  background: linear-gradient(180deg, rgba(40, 32, 56, 0.82) 0%, rgba(30, 24, 44, 0.78) 55%, rgba(24, 19, 36, 0.74) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+html:root ion-modal:is(#comments-modal, #review-modal) ion-toolbar {
+  --background: rgba(255, 255, 255, 0.06);
+  --color: #f4ece6;
+}
+
+html:root ion-modal:is(#comments-modal, #review-modal) ion-title {
+  color: #ffffff;
+}
+
+html:root ion-modal:is(#comments-modal, #review-modal) :is(.comment-card, .review-card) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html:root ion-modal:is(#comments-modal, #review-modal) :is(.comment-card, .review-card),
+html:root ion-modal:is(#comments-modal, #review-modal) :is(.comment-card, .review-card) * {
+  color: #f4ece6;
+}
+
+html:root ion-modal:is(#comments-modal, #review-modal) ion-textarea {
+  --background: rgba(255, 255, 255, 0.08);
+  --color: #f4ece6;
+  --placeholder-color: rgba(244, 236, 230, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- 12. SMALL EXTRAS ---------- */
+html:root .id-hint {
+  color: rgba(244, 236, 230, 0.7);
+}
+
+/* the lanyard card casts a stronger shadow against a dark background */
+html:root .id-face {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+}

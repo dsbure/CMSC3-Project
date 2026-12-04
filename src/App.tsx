@@ -43,12 +43,12 @@ import '@ionic/react/css/palettes/dark.system.css';
 import './theme/variables.css';
 import './main.css';
 
-import { USER } from './constants';
-import iconHome from './assets/icon-home.png';
 import iconCalendar from './assets/icon-calendar.png';
 import iconChats from './assets/icon-chats.png';
+import iconHome from './assets/icon-home.png';
 import iconResources from './assets/icon-resources.png';
 import iconSchool from './assets/icon-school.png';
+import { USER } from './constants';
 import Account from './pages/Account';
 import Calendar from './pages/Calendar';
 import Chats from './pages/Chats';
